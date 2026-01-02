@@ -5,7 +5,7 @@
  */
 
 const MODEL_NAME_PATTERN =
-    '^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/(.+)$';
+  '^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/(.+)$';
 
 /**
  * Extract the actual model name from either simple or path-based format.
@@ -57,5 +57,5 @@ export function isGemini1Model(modelString: string): boolean {
 export function isGemini2Model(modelString: string): boolean {
   const modelName = extractModelName(modelString);
 
-  return modelName.startsWith('gemini-2');
+  return modelName.startsWith('gemini-2') || modelName.startsWith('gemini-3');
 }
